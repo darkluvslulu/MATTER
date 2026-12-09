@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Matter.Contracts</RootNamespace>
+    <Description>MATTER shared contracts: security event schema and validation. No third-party dependencies.</Description>
+  </PropertyGroup>
+</Project>

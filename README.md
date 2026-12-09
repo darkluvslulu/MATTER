@@ -364,3 +364,35 @@ We are building the foundations of something worth trusting.
 **Open source. Research driven. Engineered for the long term.**
 
 *The work speaks for itself.*
+
+## Repository status and documentation
+
+The sections above describe the product vision. Today the repository contains the formal specification, the architectural decision records, a 141-item feature catalogue, and two small unit-tested libraries (`Matter.Contracts`, `Matter.Core`). No sensor, scanner, detection engine, service or UI exists yet, and MATTER does not currently protect any computer. See [ADR-0014](docs/decisions/ADR-0014-detection-effectiveness-claims.md) for the rule on protection claims.
+
+| Document | Purpose |
+|---|---|
+| [CORE_BUILD_BRIEF](docs/CORE_BUILD_BRIEF.md) | Start here to build the core (Phase 1) |
+| [PRODUCT_REQUIREMENTS](docs/PRODUCT_REQUIREMENTS.md) | Scope and requirements |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | Components, risks, open questions |
+| [SECURITY_BOUNDARIES](docs/SECURITY_BOUNDARIES.md) | Trust zones and privileged operations |
+| [THREAT_MODEL](docs/THREAT_MODEL.md) | Threats and mitigations |
+| [DATA_FLOW](docs/DATA_FLOW.md) | Event, verdict, response and update paths |
+| [FEATURE_CATALOGUE](docs/FEATURE_CATALOGUE.md) | Capabilities and statuses |
+| [PERFORMANCE_REQUIREMENTS](docs/PERFORMANCE_REQUIREMENTS.md) | Budgets and method |
+| [TESTING_STRATEGY](docs/TESTING_STRATEGY.md) | Test disciplines, safe sample handling |
+| [DEPENDENCY_POLICY](docs/DEPENDENCY_POLICY.md) | Dependency rules and evaluated technologies |
+| [ROADMAP](docs/ROADMAP.md) | Phases and exit criteria |
+| [Decisions](docs/decisions/README.md) | ADRs |
+
+### Building
+
+Requires .NET SDK 10.0.100 or later in the 10.0.1xx band (`global.json`).
+
+```
+dotnet restore
+dotnet build -c Release
+dotnet test -c Release
+python3 tools/feature_catalogue.py check
+```
+
+Licensed under Apache-2.0 ([LICENSE](LICENSE)). Report vulnerabilities per [SECURITY.md](SECURITY.md); contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md).

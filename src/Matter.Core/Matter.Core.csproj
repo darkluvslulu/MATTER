@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Matter.Core</RootNamespace>
+    <Description>MATTER core primitives (bounded queues, result types). No third-party dependencies.</Description>
+  </PropertyGroup>
+</Project>
