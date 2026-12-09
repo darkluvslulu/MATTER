@@ -8,5 +8,7 @@
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <!-- Production dependency (reviewed in ADR-0021): SQLite access. Bundles native e_sqlite3 via SQLitePCLRaw. -->
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+    <!-- Production dependency (reviewed in ADR-0024): Windows Event Log reader. Windows only; isolated in Matter.Telemetry.Windows. -->
+    <PackageVersion Include="System.Diagnostics.EventLog" Version="10.0.0" />
   </ItemGroup>
 </Project>

@@ -53,6 +53,13 @@
       },
       "matter.core": {
         "type": "Project"
+      },
+      "matter.telemetry": {
+        "type": "Project",
+        "dependencies": {
+          "Matter.Contracts": "[1.0.0, )",
+          "Matter.Core": "[1.0.0, )"
+        }
       }
     }
   }

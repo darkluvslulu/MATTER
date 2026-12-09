@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>Matter.Storage</RootNamespace>
-    <Description>MATTER local persistence: SQLite access, schema migrations and the tamper-evident audit log.</Description>
+    <Description>MATTER local persistence: SQLite access, schema migrations and the tamper-evident audit log, and bounded telemetry persistence.</Description>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" />
@@ -9,5 +9,6 @@
   <ItemGroup>
     <ProjectReference Include="../Matter.Contracts/Matter.Contracts.csproj" />
     <ProjectReference Include="../Matter.Core/Matter.Core.csproj" />
+    <ProjectReference Include="../Matter.Telemetry/Matter.Telemetry.csproj" />
   </ItemGroup>
 </Project>

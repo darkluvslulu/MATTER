@@ -41,11 +41,12 @@ Protection continues without the UI; the UI reconnects and displays state. The s
 | Matter.NetworkIntelligence | Planned (Phase 3) | Connection/DNS analysis | Reads from pipeline, writes verdicts |
 | Matter.ThreatIntelligence | Planned (Phase 2) | Signed bundle load, indicator model | Verify before parse |
 | Matter.Policy | Planned (Phase 1) | Signed policy evaluation, authorisation decisions | Default deny |
-| Matter.Storage | Implemented (migrations, integrity check, audit hash chain), unit-tested; retention and event tables planned | SQLite access, migrations, tamper-evident audit log | Parameterised queries only; only project referencing SQLite (ADR-0021) |
+| Matter.Storage | Implemented (migrations, integrity check, audit hash chain), unit-tested; telemetry events (row-capped) and collector checkpoints (migration 2); audit retention planned | SQLite access, migrations, tamper-evident audit log | Parameterised queries only; only project referencing SQLite (ADR-0021); references Matter.Telemetry for `ITelemetrySink` |
 | Matter.Response | Planned (Phase 3) | Plans, actions, undo, audit | Every action preceded by audit record |
 | Matter.Diagnostics | Implemented (health aggregation), unit-tested; bundles planned | Fail-closed health aggregation; redacted bundles later | Depends on Contracts only (ADR-0020) |
 | Matter.Desktop / Agent | Planned (Phase 4) | UI, user-context tasks | Pure IPC clients |
-| Matter.Telemetry (provisional) | Merged | Event schema is in Contracts; pipeline is in Service | See ADR-0001 |
+| Matter.Telemetry | Implemented, unit-tested (Milestone 3) | Collector framework, bounded priority ingest, validation, deduplication, ordering, gap accounting, supervisor, health, process snapshot and event log mapping | Platform-neutral, no third-party dependencies; no detection logic (ADR-0023) |
+| Matter.Telemetry.Windows | Implemented, compiled; Windows tests run only on Windows CI (Milestone 3) | Toolhelp process enumerator and Windows Event Log reader | Only project referencing `System.Diagnostics.EventLog`; never elevates (ADR-0024) |
 | Matter.Protection (provisional) | Merged | Lives in Service until a boundary is proven | See ADR-0001 |
 
 Projects are created only with code and tests. Dependencies point inward: UI and Agent depend on Contracts; Service depends on engines; engines depend on Contracts and Core; Diagnostics depends on Contracts; Contracts and Core depend on nothing.

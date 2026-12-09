@@ -29,6 +29,7 @@ Versions checked on 2026-12-09 against official or registry pages.
 | Windows file/process APIs | File feed, process info | Minifilter | Same-user race conditions (TOCTOU) | Good | OS | OS | Adopt |
 | SQLite via Microsoft.Data.Sqlite 10.0.x | Local store | LiteDB, ESE | SQL injection if misused; file tamper | Fast with WAL | MIT (SQLite public domain) | Maintained with .NET | Adopt Phase 1 (ADR-0016) |
 | YARA-X 1.25.0 | Rule matching | YARA 4.x, custom | Native parser in isolated worker | Reported faster than YARA; measure | BSD-3-Clause | Active, frequent releases | Spike (ADR-0007) |
+| System.Diagnostics.EventLog 10.0.0 | Read Windows Event Log | P/Invoke wevtapi, WMI, Sysmon | Parses untrusted XML in our code (DTD off, bounds); API enforces log ACLs | Polling; measure | MIT | Part of the .NET platform | Adopt, Windows project only (ADR-0024) |
 | SHA-256 (System.Security.Cryptography) | File identity | BLAKE3 | Platform crypto | Hardware accelerated | MIT | .NET | Adopt |
 | Authenticode (WinVerifyTrust) | Publisher trust | Managed chain checks | Revocation and TOCTOU handling | Cache | OS | OS | Adopt (ADR-0008) |
 | xunit.v3 4.0.4 | Tests | MSTest, NUnit | Test-only | n/a | Apache-2.0 | Active | Adopted (ADR-0019) |
@@ -39,6 +40,6 @@ Versions checked on 2026-12-09 against official or registry pages.
 
 ## 5. Currently resolved packages
 
-Test-only: xunit.v3 and its transitive packages, in the test projects. Review `packages.lock.json` files for the exact set. `Matter.Contracts`, `Matter.Core` and `Matter.Diagnostics` have no third-party dependencies. `Matter.Storage` references `Microsoft.Data.Sqlite` 10.0.16 (MIT) and its transitive SQLitePCLRaw packages 2.1.14 (Apache-2.0); see ADR-0021.
+Test-only: xunit.v3 and its transitive packages, in the test projects. Review `packages.lock.json` files for the exact set. `Matter.Contracts`, `Matter.Core` and `Matter.Diagnostics` have no third-party dependencies. `Matter.Storage` references `Microsoft.Data.Sqlite` 10.0.16 (MIT) and its transitive SQLitePCLRaw packages 2.1.14 (Apache-2.0); see ADR-0021. `Matter.Telemetry.Windows` references `System.Diagnostics.EventLog` 10.0.0 (MIT); see ADR-0024. `Matter.Telemetry` has no third-party dependencies.
 
 Known telemetry-bearing transitive packages (test projects only): `Microsoft.Testing.Extensions.Telemetry` and `Microsoft.ApplicationInsights`, pulled in by xunit.v3. They are disabled with `TESTINGPLATFORM_TELEMETRY_OPTOUT=1` (set in CI). See the amendment in ADR-0013. A CI check that no production project references these packages is planned.
