@@ -42,6 +42,42 @@ public sealed class ProcessSnapshotTests
         => new(pid, Make.Base.AddSeconds(startSeconds), ppid, path);
 
     [Fact]
+    public void Baseline_option_reports_existing_processes_marked_as_baseline()
+    {
+        var (c, e, x, i) = Setup(new ProcessSnapshotOptions { EmitBaseline = true });
+        e.Current = [P(1, -500), P(2, -400, 1)];
+        Assert.Equal(2, c.Poll(x));
+        Assert.All(i.Events, ev => Assert.True(Assert.IsType<ProcessStartedPayload>(ev.Payload).IsBaseline));
+        e.Current = [P(1, -500), P(2, -400, 1), P(3, -1, 2)];
+        c.Poll(x);
+        Assert.False(Assert.IsType<ProcessStartedPayload>(i.Events[^1].Payload).IsBaseline);
+    }
+
+    [Fact]
+    public void Events_beyond_the_per_poll_cap_are_deferred_not_lost()
+    {
+        var (c, e, x, i) = Setup(new ProcessSnapshotOptions { EmitBaseline = true, MaxEventsPerPoll = 3 });
+        e.Current = [P(1, -100), P(2, -100), P(3, -100), P(4, -100), P(5, -100), P(6, -100), P(7, -100)];
+        var total = 0;
+        for (var n = 0; n < 5; n++)
+        {
+            total += c.Poll(x);
+        }
+
+        Assert.Equal(7, total);
+        Assert.Equal(7, i.Events.Select(ev => ((ProcessStartedPayload)ev.Payload, ev.Subject!.ProcessId)).Select(t => t.ProcessId).Distinct().Count());
+
+        e.Current = [];
+        var exits = 0;
+        for (var n = 0; n < 5; n++)
+        {
+            exits += c.Poll(x);
+        }
+
+        Assert.Equal(7, exits);
+    }
+
+    [Fact]
     public void First_poll_is_a_silent_baseline()
     {
         var (c, e, x, i) = Setup();

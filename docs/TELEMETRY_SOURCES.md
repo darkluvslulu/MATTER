@@ -25,6 +25,8 @@ Verification legend: Executed here means run by the automated tests in the Linux
 | Windows service state changes (start, stop) | Event 7036 and service control manager notifications | System log read access | Same as 7045 | Deferred. Installation (7045) is covered; state changes are not. |
 | Sysmon | Third-party driver and service | Install by the user | n/a | Not used. MATTER does not depend on, install or configure another vendor's agent. |
 
+Milestone 4 adds a process metadata source (`process_enrichment`: hash, signature, token context) and an `EmitBaseline` option for the process snapshot source. See `docs/PROCESS_INTELLIGENCE.md`.
+
 ## 2. Privacy and minimisation
 
 - Never collected by default: file contents, command lines, environment variables, credentials, scheduled task definitions (only a hash and length), account names, workstation names, IP addresses of logons.

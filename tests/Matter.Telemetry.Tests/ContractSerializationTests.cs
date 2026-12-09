@@ -34,4 +34,23 @@ public sealed class ContractSerializationTests
     {
         Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<TelemetryEvent>("{\"SchemaVersion\":1}"));
     }
+
+    [Fact]
+    public void Enrichment_payload_round_trips_with_every_group()
+    {
+        var payload = new ProcessEnrichedPayload
+        {
+            ImagePathState = MetadataState.Available,
+            ImagePath = "C:\\x.exe",
+            Hash = new FileHashInfo { State = MetadataState.Available, Sha256 = new string('A', 64), FileLength = 10 },
+            Signature = new SignatureInfo { State = MetadataState.Available, Kind = SignatureKind.EmbeddedUnverified, PublisherSubject = "CN=Example" },
+            Security = new SecurityContextInfo { State = MetadataState.Available, UserSid = "S-1-5-18", Integrity = IntegrityLevel.System, IsElevated = true, SessionId = 0 },
+            CommandLine = new CommandLineInfo { State = MetadataState.NotRequested },
+        };
+        var json = JsonSerializer.Serialize(Make.Event(1, payload: payload));
+        Assert.Contains("process.enriched", json, StringComparison.Ordinal);
+        var back = Assert.IsType<ProcessEnrichedPayload>(JsonSerializer.Deserialize<TelemetryEvent>(json)!.Payload);
+        Assert.Equal(IntegrityLevel.System, back.Security.Integrity);
+        Assert.Equal(SignatureKind.EmbeddedUnverified, back.Signature.Kind);
+    }
 }

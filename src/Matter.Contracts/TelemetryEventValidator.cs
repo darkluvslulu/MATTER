@@ -135,6 +135,9 @@ public static class TelemetryEventValidator
                 break;
             case ProcessExitedPayload:
                 break;
+            case ProcessEnrichedPayload e:
+                ValidateEnriched(e, errors);
+                break;
             case ServiceInstalledPayload s:
                 CheckRequiredText("service name", s.ServiceName, MaxNameLength, errors);
                 CheckOptionalText("service image path", s.ImagePath, MaxPathLength, errors);
@@ -196,6 +199,154 @@ public static class TelemetryEventValidator
                 errors.Add("payload type is not recognised");
                 break;
         }
+    }
+
+    public const int MaxPublisherLength = 512;
+
+    private static void ValidateEnriched(ProcessEnrichedPayload e, List<string> errors)
+    {
+        if (e.Hash is null || e.Signature is null || e.Security is null || e.CommandLine is null)
+        {
+            errors.Add("enrichment groups must all be present");
+            return;
+        }
+
+        CheckState("image path state", e.ImagePathState, errors);
+        CheckOptionalText("image path", e.ImagePath, MaxPathLength, errors);
+        if ((e.ImagePathState == MetadataState.Available) != (e.ImagePath is not null))
+        {
+            errors.Add("image path must be present exactly when its state is Available");
+        }
+
+        CheckState("hash state", e.Hash.State, errors);
+        if (e.Hash.Sha256 is not null && !IsUpperHex(e.Hash.Sha256, Sha256HexLength))
+        {
+            errors.Add("file hash must be 64 upper-case hex characters");
+        }
+
+        if (e.Hash.FileLength is < 0)
+        {
+            errors.Add("file length must not be negative");
+        }
+
+        if (e.Hash.State != MetadataState.Available && (e.Hash.Sha256 is not null || e.Hash.FileLength is not null))
+        {
+            errors.Add("file hash data requires state Available");
+        }
+
+        if (e.Hash.State == MetadataState.Available && e.Hash.Sha256 is null)
+        {
+            errors.Add("file hash is missing although state is Available");
+        }
+
+        CheckState("signature state", e.Signature.State, errors);
+        if (!Enum.IsDefined(e.Signature.Kind))
+        {
+            errors.Add("signature kind is not a defined value");
+        }
+
+        CheckOptionalText("publisher", e.Signature.PublisherSubject, MaxPublisherLength, errors);
+        if (e.Signature.CertificateThumbprint is { } tp && !(IsUpperHex(tp, 40) || IsUpperHex(tp, Sha256HexLength)))
+        {
+            errors.Add("certificate thumbprint must be 40 or 64 upper-case hex characters");
+        }
+
+        if (e.Signature.State != MetadataState.Available
+            && (e.Signature.PublisherSubject is not null || e.Signature.CertificateThumbprint is not null || e.Signature.Kind != SignatureKind.NotChecked))
+        {
+            errors.Add("signature data requires state Available");
+        }
+
+        CheckState("security state", e.Security.State, errors);
+        if (!Enum.IsDefined(e.Security.Integrity))
+        {
+            errors.Add("integrity level is not a defined value");
+        }
+
+        if (e.Security.UserSid is { } sid && !IsSid(sid))
+        {
+            errors.Add("user sid is not a well-formed security identifier");
+        }
+
+        if (e.Security.SessionId is < 0)
+        {
+            errors.Add("session id must not be negative");
+        }
+
+        if (e.Security.State != MetadataState.Available
+            && (e.Security.UserSid is not null || e.Security.IsElevated is not null || e.Security.SessionId is not null || e.Security.Integrity != IntegrityLevel.Unknown))
+        {
+            errors.Add("security data requires state Available");
+        }
+
+        CheckState("command line state", e.CommandLine.State, errors);
+        if (!Enum.IsDefined(e.CommandLine.Policy))
+        {
+            errors.Add("command line policy is not a defined value");
+        }
+
+        if (e.CommandLine.Sha256 is not null && !IsUpperHex(e.CommandLine.Sha256, Sha256HexLength))
+        {
+            errors.Add("command line hash must be 64 upper-case hex characters");
+        }
+
+        if (e.CommandLine.Length is < 0)
+        {
+            errors.Add("command line length must not be negative");
+        }
+
+        if (e.CommandLine.State != MetadataState.Available
+            && (e.CommandLine.Sha256 is not null || e.CommandLine.Length is not null))
+        {
+            errors.Add("command line data requires state Available");
+        }
+
+        if (e.CommandLine.Policy == CommandLinePolicy.None
+            && (e.CommandLine.State == MetadataState.Available || e.CommandLine.Sha256 is not null || e.CommandLine.Length is not null))
+        {
+            errors.Add("command line data present although policy is None");
+        }
+    }
+
+    private static void CheckState(string name, MetadataState state, List<string> errors)
+    {
+        if (!Enum.IsDefined(state))
+        {
+            errors.Add($"{name} is not a defined value");
+        }
+    }
+
+    private static bool IsSid(string value)
+    {
+        // S-1-<authority>-<subauthority>(-<subauthority>)*, decimal only, bounded length and count.
+        if (value.Length is < 8 or > MaxSidLength || !value.StartsWith("S-1-", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        var parts = value.Split('-');
+        if (parts.Length is < 4 or > 17)
+        {
+            return false;
+        }
+
+        for (var i = 2; i < parts.Length; i++)
+        {
+            if (parts[i].Length is 0 or > 20)
+            {
+                return false;
+            }
+
+            foreach (var ch in parts[i])
+            {
+                if (ch is < '0' or > '9')
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     private static void ValidateIdentity(string name, ProcessIdentity id, DateTimeOffset now, TelemetryValidationOptions opts, List<string> errors)
