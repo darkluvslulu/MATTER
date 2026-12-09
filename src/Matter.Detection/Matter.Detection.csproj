@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Matter.Detection</RootNamespace>
+    <Description>MATTER detection engine: versioned rules, typed inputs, bounded correlation state, explainable scoring, separate severity and confidence, alert deduplication and lifecycle. Deterministic and offline. No response actions. All shipped rules are experimental. No third-party dependencies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Matter.Contracts/Matter.Contracts.csproj" />
+    <ProjectReference Include="../Matter.Core/Matter.Core.csproj" />
+    <ProjectReference Include="../Matter.Telemetry/Matter.Telemetry.csproj" />
+    <ProjectReference Include="../Matter.ProcessIntelligence/Matter.ProcessIntelligence.csproj" />
+  </ItemGroup>
+</Project>

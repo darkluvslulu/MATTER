@@ -10,7 +10,7 @@ Projects are created when their first real test exists, to avoid empty scaffoldi
 
 | Discipline | Project | State |
 |---|---|---|
-| Unit | Matter.Contracts.Tests, Matter.Core.Tests, Matter.Diagnostics.Tests, Matter.Storage.Tests, Matter.Telemetry.Tests, Matter.ProcessIntelligence.Tests (one per library) | Exist; 325 tests pass on Linux (336 total), 11 Windows-only tests skipped |
+| Unit | Matter.Contracts.Tests, Matter.Core.Tests, Matter.Diagnostics.Tests, Matter.Storage.Tests, Matter.Telemetry.Tests, Matter.ProcessIntelligence.Tests, Matter.Detection.Tests (one per library) | Exist; 435 tests pass on Linux (446 total), 11 Windows-only tests skipped |
 | Windows integration | Matter.Telemetry.Windows.Tests (Toolhelp, event log probe and reader against a custom log), Matter.ProcessIntelligence.Windows.Tests (process handle inspection, identity mismatch, access denial, embedded signatures, a real parent and child chain) | Exist; skipped with an explicit reason off Windows; not yet executed (runs on the Windows CI runner) |
 | Integration | Matter.Tests.Integration (service + storage + IPC on a test host) | Planned, Phase 1 |
 | Security | Matter.Tests.Security (authorisation, malformed input, tamper) | Planned, Phase 1 |
