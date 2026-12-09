@@ -1,427 +1,366 @@
-&#x20;\<div align="center">
-&#x20; \<img src="assets/matter-logo.webp" width="190" alt="MATTER logo" />
+![MATTER](assets/matter-logo.webp)
 
-&#x20; \<h1>MATTER\</h1>
+# MATTER
 
-**THE ENDPOINT SECURITY PLATFORM. REIMAGINED.**
+### THE ENDPOINT SECURITY PLATFORM. REIMAGINED.
 
-An open-source, modular security platform engineered to detect, understand, investigate, and respond to modern threats.
+**An open-source security ecosystem. Engineered without compromise.**
 
-&#x20; \<br />
-
-&#x20; \<img src="[https://img.shields.io/badge/STATUS-EARLY%20DEVELOPMENT-8B7CFF?style=for-the-badge](https://img.shields.io/badge/STATUS-EARLY%20DEVELOPMENT-8B7CFF?style=for-the-badge)" alt="Early development" />
-&#x20; \<img src="[https://img.shields.io/badge/LICENSE-OPEN%20SOURCE-white?style=for-the-badge&labelColor=111111](https://img.shields.io/badge/LICENSE-OPEN%20SOURCE-white?style=for-the-badge\&labelColor=111111)" alt="Open source" />
-&#x20; \<img src="[https://img.shields.io/badge/PLATFORM-WINDOWS-0078D4?style=for-the-badge](https://img.shields.io/badge/PLATFORM-WINDOWS-0078D4?style=for-the-badge)" alt="Windows" />
-&#x20; \<img src="[https://img.shields.io/badge/ENGINEERING-LONG--TERM-555555?style=for-the-badge](https://img.shields.io/badge/ENGINEERING-LONG--TERM-555555?style=for-the-badge)" alt="Long-term engineering" />
-
-\<br />\<br />
+[![Development Status](https://img.shields.io/badge/STATUS-EARLY_DEVELOPMENT-8B7CFF?style=for-the-badge)](#development-status)
+[![Platform](https://img.shields.io/badge/PLATFORM-WINDOWS-0078D4?style=for-the-badge)](#technology)
+[![Open Source](https://img.shields.io/badge/DISTRIBUTION-OPEN_SOURCE-white?style=for-the-badge&labelColor=171717)](#open-source)
 
 **Built deliberately. Engineered relentlessly. Never finished improving.**
 
-\</div>
-
 ---
 
-## What is MATTER?
+## 01 — The vision
 
-MATTER is an ambitious, open-source endpoint security project with a long-term objective:
+MATTER is an ambitious, open-source endpoint security platform being engineered to bring together the disciplines of modern cybersecurity into one cohesive ecosystem.
 
-**To engineer a comprehensive security platform capable of competing with established commercial endpoint protection products through transparency, technical depth, and uncompromising engineering standards.**
+Its long-term ambition is to compete with established commercial endpoint protection platforms through technical depth, architectural integrity, transparency, and relentless engineering.
 
-Not another lightweight antivirus wrapper.
+Not another antivirus wrapper.
 
 Not a collection of disconnected security utilities.
 
-Not a dashboard that gives the illusion of protection.
+Not a pretty dashboard pretending to provide protection.
 
-MATTER is intended to become a deeply integrated security ecosystem: combining prevention, detection, behavioural analysis, threat intelligence, investigation, response, and system-level visibility within one cohesive architecture.
+**A security platform engineered from the foundations up.**
 
-The project will take as long as it takes.
+MATTER is intended to combine:
+
+- Antivirus and malware prevention.
+- Endpoint detection and response (EDR).
+- Behavioural intelligence and threat correlation.
+- File, process, and network intelligence.
+- Ransomware detection and protection.
+- Threat intelligence and reputation systems.
+- Incident investigation and response.
+- Security research and controlled analysis.
+- Multi-endpoint management.
+- Advanced automation and AI-assisted investigation.
+
+The ambition is substantial. The engineering will be equally substantial.
 
 One year. Three years. Five years.
 
-The timeline will never be more important than the integrity of the engineering.
+We will take whatever time is necessary to build something worth trusting.
 
-## The philosophy
+## 02 — Engineering philosophy
 
-\<div align="center">
+> Security is not a feature. It is the foundation everything else depends on.
 
-### Security is not a feature.
+MATTER is being developed around ten fundamental commitments.
 
-### It is the foundation everything else depends on.
-
-\</div>
-
-MATTER is being developed around a few non-negotiable principles:
-
-| Principle              | Commitment                                                                |
-| ---------------------- | ------------------------------------------------------------------------- |
-| Security first         | Every component must be designed with its own threat model.               |
-| Engineering integrity  | No shortcuts disguised as architecture.                                   |
-| Verifiable protection  | Claims must be supported by repeatable testing.                           |
-| Transparency           | Open development, documented decisions, and visible limitations.          |
-| Performance            | Protection must be effective without unnecessarily degrading the system.  |
-| Privacy                | Local-first operation and minimal, purposeful data collection.            |
-| Resilience             | Components must fail safely and recover predictably.                      |
-| Modularity             | Independent components, explicit boundaries, and controlled dependencies. |
-| Accountability         | Privileged operations must be authenticated, authorised, and audited.     |
-| Continuous improvement | Every release should represent measurable engineering progress.           |
+| Principle | Standard |
+|---|---|
+| Security first | Every component must be designed around explicit security requirements. |
+| Engineering integrity | No shortcuts disguised as architecture. |
+| Verifiable protection | Every security claim must have supporting evidence. |
+| Transparency | Open development, documented decisions, visible limitations. |
+| Performance | Protection must not unnecessarily compromise system usability. |
+| Privacy | Local-first operation and purposeful data collection. |
+| Resilience | Components must fail safely and recover predictably. |
+| Modularity | Explicit boundaries, independent components, controlled dependencies. |
+| Accountability | Privileged operations must be authenticated, authorised, and audited. |
+| Continuous improvement | Every milestone must deliver measurable engineering progress. |
 
 We would rather delay a feature than release something we cannot confidently defend.
 
----
+## 03 — The MATTER ecosystem
 
-## The MATTER ecosystem
+MATTER is envisioned as six interconnected security disciplines.
 
-MATTER is envisioned as a collection of deeply integrated security disciplines.
+These are planned product areas, not claims of currently implemented functionality.
 
-These are long-term product capabilities, not claims that every feature currently exists.
+| Product | Discipline | Long-term responsibility |
+|---|---|---|
+| **MATTER SHIELD** | Threat Prevention | Real-time protection, malware detection, heuristics, signatures, preventative controls. |
+| **MATTER INTELLIGENCE** | Threat Intelligence | File reputation, threat indicators, YARA, intelligence feeds, contextual analysis. |
+| **MATTER WATCHTOWER** | Behavioural Monitoring | Process activity, execution relationships, persistence, suspicious behaviour, telemetry. |
+| **MATTER RESPONSE** | Incident Response | Quarantine, containment, remediation, recovery, evidence preservation. |
+| **MATTER RESEARCH** | Security Research | Controlled analysis, isolated testing, detection research, adversarial validation. |
+| **MATTER CONSOLE** | Security Management | Endpoint visibility, investigation timelines, security posture, policies, diagnostics. |
 
-\<table>   \<tr>     \<td width="50%">       \<h3>01 / MATTER SHIELD\</h3>       \*\*Threat Prevention\*\*
+The objective is not to create six separate products.
 
-```
-  Real-time file inspection, malware detection, heuristic analysis, signature intelligence, potentially unwanted application detection, and preventative controls.
-</td>
-<td width="50%">
-  <h3>02 / MATTER INTELLIGENCE</h3>
-  **Threat Intelligence**
+It is to create one platform whose components work together through carefully defined interfaces.
 
-  File reputation, threat indicators, YARA integration, intelligence feeds, contextual analysis, and offline detection capabilities.
-</td>
-```
+## 04 — Capability landscape
 
-&#x20; \</tr>   \<tr>     \<td>       \<h3>03 / MATTER WATCHTOWER\</h3>       \*\*Behavioural Monitoring\*\*
+The intended scope spans more than 100 proposed capabilities across twelve security domains.
 
-```
-  Process activity, execution relationships, suspicious behaviour, persistence monitoring, system events, and behavioural correlation.
-</td>
-<td>
-  <h3>04 / MATTER RESPONSE</h3>
-  **Incident Response**
-
-  Quarantine, containment, process control, evidence preservation, recovery workflows, and audited remediation.
-</td>
-```
-
-&#x20; \</tr>   \<tr>     \<td>       \<h3>05 / MATTER RESEARCH\</h3>       \*\*Security Research\*\*
-
-```
-  Controlled malware analysis, isolated testing environments, detection research, adversarial testing, and experimental security capabilities.
-</td>
-<td>
-  <h3>06 / MATTER CONSOLE</h3>
-  **Security Management**
-
-  Endpoint visibility, security posture, investigation timelines, policy management, diagnostics, and incident presentation.
-</td>
-```
-
-&#x20; \</tr> \</table>
-
-## Capability landscape
-
-The intended scope spans more than one hundred individual capabilities across twelve security domains.
-
-The following represents the research and engineering direction. Individual capabilities will be tracked and verified independently.
-
-| Domain                   | Intended capabilities                                                                     |
-| ------------------------ | ----------------------------------------------------------------------------------------- |
-| Malware prevention       | Real-time protection, scanning, signatures, heuristics, classification                    |
-| File intelligence        | Hash analysis, YARA, PE inspection, script analysis, reputation                           |
-| Behavioural intelligence | Process trees, command-line analysis, persistence, suspicious execution                   |
-| Ransomware protection    | Behaviour detection, protected folders, recovery, containment                             |
-| Web protection           | Malicious URLs, phishing indicators, download inspection, DNS reputation                  |
-| Network intelligence     | Connection monitoring, suspicious DNS, C2 indicators, network detection                   |
-| Identity protection      | Credential-access indicators, authentication monitoring, account auditing                 |
-| System security          | Application control, attack-surface reduction, startup and service auditing               |
-| Endpoint detection       | Telemetry, correlation, threat hunting, timelines, ATT&CK mapping                         |
-| Incident response        | Quarantine, isolation, remediation, evidence, rollback                                    |
-| Privacy and performance  | Local-first operation, retention controls, resource-aware scheduling                      |
-| Advanced capabilities    | Intelligence feeds, sandbox research, multi-endpoint visibility, investigation assistance |
+| Domain | Planned capabilities |
+|---|---|
+| Malware prevention | Real-time scanning, scheduled scanning, signatures, heuristics, classification, PUA detection. |
+| File intelligence | SHA-256 analysis, YARA integration, PE inspection, script analysis, file reputation. |
+| Behavioural intelligence | Process trees, command-line analysis, suspicious execution, persistence monitoring. |
+| Ransomware protection | Behaviour detection, protected folders, recovery, containment, backup protection. |
+| Web protection | Malicious URLs, phishing indicators, download inspection, DNS reputation. |
+| Network intelligence | Connection monitoring, suspicious DNS, C2 indicators, network detection. |
+| Identity protection | Credential-access indicators, authentication monitoring, account auditing. |
+| System security | Application control, attack-surface reduction, startup and service auditing. |
+| Endpoint detection | Continuous telemetry, correlation, threat hunting, timelines, ATT&CK mapping. |
+| Incident response | Quarantine, isolation, remediation, evidence preservation, rollback. |
+| Privacy and performance | Local-first operation, retention controls, resource-aware scheduling, privacy assessment. |
+| Advanced capabilities | Intelligence feeds, sandbox research, multi-endpoint visibility, AI-assisted investigation. |
 
 **100+ proposed capabilities. One coherent platform.**
 
-Each capability must move through a documented lifecycle:
+Every capability will have an independently tracked development and verification status.
 
 `PROPOSED → RESEARCHING → DESIGNED → IN DEVELOPMENT → IMPLEMENTED → TESTED → VERIFIED`
 
-A feature is not considered verified simply because its code compiles.
+Implementation is not verification. Compilation is not validation. A passing unit test is not proof of security.
 
----
+## 05 — System architecture
 
-## Architecture
+MATTER is being designed around modularity, isolation, explicit trust boundaries, and independently testable components.
 
-MATTER is being designed as a modular platform with explicit security boundaries.
-
-The architecture must support independent development, testing, failure isolation, and long-term evolution.
+The architecture must support long-term evolution without allowing individual components to compromise the integrity of the wider platform.
 
 ```text
-                         MATTER
-                            │
-              ┌─────────────┴─────────────┐
-              │                           │
-       MATTER DESKTOP                MATTER AGENT
-       User Interface                Endpoint Runtime
-              │                           │
-              │                    ┌──────┴──────┐
-              │                    │             │
-              │               TELEMETRY     PROTECTION
-              │                    │             │
-              └────────────┬───────┴─────────────┘
-                           │
-                    MATTER SERVICE
-                    Privileged Operations
-                           │
-              ┌────────────┼────────────┐
-              │            │            │
-          DETECTION    INTELLIGENCE   RESPONSE
-              │            │            │
-              └────────────┼────────────┘
-                           │
-                      MATTER CORE
-                           │
-             ┌─────────────┼─────────────┐
-             │             │             │
-          STORAGE        POLICY       DIAGNOSTICS
+                              MATTER
+                                 |
+                +----------------+----------------+
+                |                                 |
+          MATTER DESKTOP                    MATTER AGENT
+          User Interface                    Endpoint Runtime
+                |                                 |
+                |                    +------------+------------+
+                |                    |                         |
+                |                TELEMETRY                 PROTECTION
+                |                    |                         |
+                +--------------------+-------------------------+
+                                     |
+                              MATTER SERVICE
+                            Privileged Operations
+                                     |
+                   +-----------------+-----------------+
+                   |                 |                 |
+               DETECTION         INTELLIGENCE       RESPONSE
+                   |                 |                 |
+                   +-----------------+-----------------+
+                                     |
+                                MATTER CORE
+                                     |
+                    +----------------+----------------+
+                    |                |                |
+                 STORAGE           POLICY         DIAGNOSTICS
 ```
 
-*Conceptual architecture. The final architecture will be governed by documented decisions and threat-model reviews.*
+*Conceptual architecture. Final component boundaries will be established through architecture decisions and threat-model reviews.*
 
 ### Architectural requirements
 
-- Separation between the desktop interface and privileged security operations.
+- Strict separation between the desktop interface and privileged operations.
 - Authenticated and authorised inter-process communication.
-- Explicit trust boundaries between untrusted input, sensors, services, and user-facing components.
+- Explicit trust boundaries between untrusted input, sensors, services, and user interfaces.
 - Independently testable detection and protection engines.
 - Bounded telemetry collection and predictable resource consumption.
 - Secure configuration and policy enforcement.
 - Auditable privileged operations.
 - Resilient local operation without mandatory cloud connectivity.
-- Signed and authenticated update mechanisms.
-- Failure isolation and safe recovery behaviour.
+- Signed and authenticated updates.
+- Failure isolation and safe recovery.
+- No unnecessary dependence on a custom kernel driver.
+- No reliance on the desktop interface for continued background protection.
 
-The desktop interface must never become a dependency for the underlying protection service to remain operational.
+The architecture must assume that individual components can fail, malfunction, or become targets of attack.
 
----
+## 06 — Technology
 
-## Technology direction
+The initial development target is Windows.
 
-The initial implementation is focused on Windows.
-
-| Area               | Initial direction                    |
-| ------------------ | ------------------------------------ |
-| Language           | C#                                   |
-| Runtime            | .NET 10                              |
-| Desktop UI         | Avalonia UI                          |
-| Persistence        | SQLite                               |
-| Windows telemetry  | ETW and Windows APIs                 |
+| Area | Initial technology direction |
+|---|---|
+| Primary language | C# |
+| Runtime | .NET 10 |
+| Desktop framework | Avalonia UI |
+| Persistence | SQLite |
+| Windows telemetry | ETW and Windows APIs |
 | Detection research | YARA integration and custom analysis |
-| Testing            | xUnit                                |
-| Automation         | GitHub Actions                       |
-| Source control     | Git                                  |
+| Testing | xUnit |
+| CI/CD | GitHub Actions |
+| Source control | Git |
 
-Technology choices are subject to compatibility, security, licensing, performance, and maintainability reviews.
+Technology choices remain subject to compatibility, security, licensing, performance, and maintainability reviews.
 
-MATTER will not introduce a technology simply because it is fashionable.
+MATTER will not introduce technology simply because it is fashionable.
 
-It must earn its place in the architecture.
+**Every dependency must earn its place.**
 
----
-
-## Performance is a security requirement
+## 07 — Performance engineering
 
 A security platform that makes a computer unusable is not a successful security platform.
 
-MATTER will treat performance as an engineering discipline rather than a marketing claim.
+Performance is a security and engineering requirement, not a marketing slogan.
 
-Areas of measurement will include:
+MATTER will measure:
 
 - Idle CPU consumption.
 - Resident memory usage.
-- File scanning throughput.
-- File-system impact.
+- File-scanning throughput.
+- File-system overhead.
 - Telemetry processing overhead.
 - Event ingestion and queue pressure.
 - Database performance.
 - Startup and shutdown behaviour.
-- Behaviour under sustained system load.
+- Sustained system-load behaviour.
 - Recovery from resource exhaustion.
 
-Performance targets will be documented, benchmarked against repeatable workloads, and revised using actual measurements.
+Targets will be established through repeatable benchmarks and real-world testing.
 
-No arbitrary benchmark number will substitute for real-world testing.
+We will not publish arbitrary performance numbers without evidence.
 
----
+## 08 — Security and trust
 
-## Security and trust
+MATTER itself is security-sensitive software.
 
-MATTER itself must be treated as security-sensitive software.
+It must be engineered with the assumption that an attacker may actively attempt to compromise the platform.
 
-Its architecture will be evaluated against the possibility that an attacker may attempt to:
+Threat modelling will cover:
 
-- Disable or interfere with protection.
-- Manipulate telemetry.
-- Exploit privileged operations.
-- Tamper with configuration or policies.
-- Abuse update mechanisms.
-- Circumvent detection.
-- Exhaust system resources.
-- Corrupt stored evidence.
-- Exploit dependencies or supply-chain weaknesses.
+- Protection tampering.
+- Telemetry manipulation.
+- Privileged-operation abuse.
+- Configuration and policy modification.
+- Update mechanism compromise.
+- Detection evasion.
+- Resource exhaustion.
+- Evidence corruption.
+- Dependency and supply-chain attacks.
+- Unauthorised access to sensitive information.
 
-Security boundaries, permissions, cryptographic requirements, update integrity, and recovery behaviour will be documented and tested.
+Privileged actions must be authenticated, authorised, validated, and audited.
 
-Experimental malware-analysis and honeypot capabilities will remain isolated from the normal endpoint protection environment.
+Experimental malware analysis and honeypot capabilities must remain isolated from normal endpoint protection.
 
-AI-assisted analysis may help explain, correlate, and investigate suspicious activity. It will not be trusted as the sole authority for critical security decisions.
+AI-assisted analysis may support investigation, correlation, and explanation. It must never be the sole authority for critical security decisions.
 
----
+## 09 — Development roadmap
 
-## Development roadmap
+MATTER is a long-term engineering commitment.
 
-MATTER is a long-term engineering project. Its roadmap is intentionally ambitious, and progress will be measured by working, tested capabilities rather than the number of features listed.
+Progress will be measured through working, tested, and verified capabilities rather than feature counts or release frequency.
 
-| Phase | Focus                                  | Status      |
-| ----- | -------------------------------------- | ----------- |
-| 00    | Product vision and requirements        | In progress |
-| 01    | Architecture and threat modelling      | Planned     |
-| 02    | Repository and engineering foundations | Planned     |
-| 03    | Endpoint agent and telemetry           | Planned     |
-| 04    | Detection engine                       | Planned     |
-| 05    | File intelligence                      | Planned     |
-| 06    | Real-time protection                   | Planned     |
-| 07    | Behavioural monitoring                 | Planned     |
-| 08    | Incident response                      | Planned     |
-| 09    | Network intelligence                   | Planned     |
-| 10    | Desktop security console               | Planned     |
-| 11    | Threat intelligence ecosystem          | Planned     |
-| 12    | Security research environment          | Planned     |
-| 13    | Multi-endpoint capabilities            | Planned     |
-| 14    | Hardening and independent validation   | Planned     |
+| Phase | Focus | Status |
+|---:|---|---|
+| 00 | Product vision and requirements | In progress |
+| 01 | Architecture and threat modelling | Planned |
+| 02 | Repository and engineering foundations | Planned |
+| 03 | Endpoint agent and telemetry | Planned |
+| 04 | Detection engine | Planned |
+| 05 | File intelligence | Planned |
+| 06 | Real-time protection | Planned |
+| 07 | Behavioural monitoring | Planned |
+| 08 | Incident response | Planned |
+| 09 | Network intelligence | Planned |
+| 10 | Desktop security console | Planned |
+| 11 | Threat intelligence ecosystem | Planned |
+| 12 | Security research environment | Planned |
+| 13 | Multi-endpoint capabilities | Planned |
+| 14 | Hardening and independent validation | Planned |
 
 The roadmap is not a release promise.
 
 Each phase must satisfy its engineering, testing, and security requirements before progression.
 
----
+## 10 — Engineering standards
 
-## Engineering standards
-
-MATTER will maintain a documented engineering process.
+MATTER will maintain a rigorous development and verification process.
 
 This includes:
 
-- Architecture Decision Records (ADRs).
+- Architecture Decision Records.
 - Threat models and security boundary documentation.
 - Unit, integration, and system testing.
 - Regression testing.
 - Performance benchmarks.
 - Static analysis and dependency auditing.
-- Reproducible build and release processes.
+- Reproducible builds.
 - Secure coding standards.
 - Documented failure modes.
 - Security review before significant releases.
+- Independent validation as the platform matures.
 
-### Documentation
+### Documentation structure
 
-The project will maintain dedicated documentation for:
+| Document | Responsibility |
+|---|---|
+| `PRODUCT_REQUIREMENTS.md` | Product scope and requirements |
+| `ARCHITECTURE.md` | System architecture |
+| `THREAT_MODEL.md` | Threats and mitigations |
+| `FEATURE_CATALOGUE.md` | Capability tracking |
+| `DATA_FLOW.md` | Data collection and movement |
+| `SECURITY_BOUNDARIES.md` | Trust boundaries and privileged operations |
+| `PERFORMANCE_REQUIREMENTS.md` | Performance budgets and measurement |
+| `TESTING_STRATEGY.md` | Verification strategy |
+| `DEPENDENCY_POLICY.md` | Third-party dependency standards |
+| `ROADMAP.md` | Development phases |
 
-| Document                      | Purpose                                    |
-| ----------------------------- | ------------------------------------------ |
-| `PRODUCT_REQUIREMENTS.md`     | Product scope and requirements             |
-| `ARCHITECTURE.md`             | System architecture                        |
-| `THREAT_MODEL.md`             | Threats and mitigations                    |
-| `FEATURE_CATALOGUE.md`        | Capability tracking                        |
-| `DATA_FLOW.md`                | Data collection and movement               |
-| `SECURITY_BOUNDARIES.md`      | Trust boundaries and privileged operations |
-| `PERFORMANCE_REQUIREMENTS.md` | Performance budgets and measurement        |
-| `TESTING_STRATEGY.md`         | Verification strategy                      |
-| `DEPENDENCY_POLICY.md`        | Third-party dependency standards           |
-| `ROADMAP.md`                  | Development phases                         |
+## 11 — Development status
 
----
+**MATTER is in early development. It is not production-ready.**
 
-## Current development status
+The product vision and engineering foundations are being established before substantial security functionality is implemented.
 
-\<div align="center">
-
-### Early development. Not production-ready.
-
-\</div>
-
-MATTER is at the beginning of its development journey.
-
-The product vision, architecture, and capability catalogue are being established before significant security functionality is implemented.
-
-| Component              | Current state   |
-| ---------------------- | --------------- |
-| Product vision         | In development  |
-| Architecture           | Planned         |
-| Threat model           | Planned         |
-| Endpoint agent         | Not implemented |
-| Detection engine       | Not implemented |
-| Real-time protection   | Not implemented |
+| Component | Current status |
+|---|---|
+| Product vision | In development |
+| Architecture | Planned |
+| Threat model | Planned |
+| Endpoint agent | Not implemented |
+| Detection engine | Not implemented |
+| Real-time protection | Not implemented |
 | Behavioural monitoring | Not implemented |
-| Incident response      | Not implemented |
-| Desktop interface      | Not implemented |
+| Incident response | Not implemented |
+| Desktop interface | Not implemented |
 
-**MATTER must not currently be relied upon to protect a production endpoint.**
+MATTER must not currently be relied upon to protect a production endpoint.
 
-It is not a replacement for an established security product.
+It is not a replacement for established security software.
 
----
-
-## Open source
+## 12 — Open source
 
 MATTER is intended to be developed in the open.
 
-We want engineers, security researchers, testers, and contributors to be able to inspect the architecture, challenge design decisions, identify weaknesses, and help improve the platform.
+We welcome engineers, security researchers, testers, and contributors who want to challenge design decisions, identify weaknesses, improve implementations, and help build a more transparent security ecosystem.
 
 Open source is not simply a distribution model.
 
-It is an accountability commitment.
+**It is an accountability commitment.**
 
-Contributions will be evaluated against the project's security, quality, maintainability, and testing requirements.
+Contributions will be evaluated against security, quality, maintainability, and testing requirements.
 
-See:
+- [Contributing](CONTRIBUTING.md)
+- [Security Policy](SECURITY.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [License](LICENSE)
 
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [SECURITY.md](SECURITY.md)
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- [LICENSE](LICENSE)
-
----
-
-## Responsible security research
+## 13 — Responsible security research
 
 MATTER is intended for legitimate defensive security research and endpoint protection.
 
-Security vulnerabilities should be disclosed responsibly through the process documented in `SECURITY.md`.
+Vulnerabilities should be disclosed responsibly through the process documented in `SECURITY.md`.
 
-Testing must be conducted on systems and environments for which the tester has explicit authorisation.
+Testing must only be conducted on systems and environments for which explicit authorisation exists.
 
 We will not build features intended for unauthorised access, retaliation, or destructive activity.
 
 ---
 
-\<div align="center">
+![MATTER](assets/matter-logo.webp)
 
-&#x20; \<img src="assets/matter-logo.webp" width="100" alt="MATTER logo" />
+# MATTER
 
-&#x20; \<h2>MATTER\</h2>
-
-**A LONG-TERM COMMITMENT TO BETTER SECURITY ENGINEERING.**
+### A LONG-TERM COMMITMENT TO BETTER SECURITY ENGINEERING.
 
 We are not racing to release another antivirus.
 
 We are building the foundations of something worth trusting.
 
-&#x20; \<br />
+**Open source. Research driven. Engineered for the long term.**
 
-\<sub>Open source. Research driven. Engineered for the long term.\</sub>
-
-\<br />\<br />
-
-**The work speaks for itself.**
-
-\</div>
+*The work speaks for itself.*
