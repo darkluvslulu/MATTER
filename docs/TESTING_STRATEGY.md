@@ -10,7 +10,7 @@ Projects are created when their first real test exists, to avoid empty scaffoldi
 
 | Discipline | Project | State |
 |---|---|---|
-| Unit | Matter.Contracts.Tests, Matter.Core.Tests, Matter.Diagnostics.Tests (one per library) | Exist; 91 tests pass |
+| Unit | Matter.Contracts.Tests, Matter.Core.Tests, Matter.Diagnostics.Tests, Matter.Storage.Tests (one per library) | Exist; 109 tests pass |
 | Integration | Matter.Tests.Integration (service + storage + IPC on a test host) | Planned, Phase 1 |
 | Security | Matter.Tests.Security (authorisation, malformed input, tamper) | Planned, Phase 1 |
 | Performance | Matter.Benchmarks (BenchmarkDotNet) | Planned, Phase 1 |
@@ -46,4 +46,4 @@ Every defect or security-relevant rule gets a named test that would have caught 
 
 ## 8. Verification status of the foundation
 
-Unit tests currently cover: result type (default is failure), health validation and fail-closed aggregation (throw, timeout, null, malformed, mislabelled, empty set, cancellation), audit record validation, event validator (valid, null, schema, id, timezone, sequence, unknown enums, malformed/overlong kinds, control characters, attribute limits, multi-error reporting) and the bounded buffer (capacity, FIFO, drop accounting, concurrent producers). One defect was found and fixed by these tests: a trailing newline passed the regular-expression anchor `$`; patterns now use `\z`.
+Unit tests currently cover: migrations (rollback, newer database, edited migration, gaps), SQLite integrity, hash-chained audit log tamper detection, result type (default is failure), health validation and fail-closed aggregation (throw, timeout, null, malformed, mislabelled, empty set, cancellation), audit record validation, event validator (valid, null, schema, id, timezone, sequence, unknown enums, malformed/overlong kinds, control characters, attribute limits, multi-error reporting) and the bounded buffer (capacity, FIFO, drop accounting, concurrent producers). One defect was found and fixed by these tests: a trailing newline passed the regular-expression anchor `$`; patterns now use `\z`.

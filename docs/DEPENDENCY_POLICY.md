@@ -39,6 +39,6 @@ Versions checked on 2026-12-09 against official or registry pages.
 
 ## 5. Currently resolved packages
 
-Test-only: xunit.v3 and its transitive packages, in the test projects. Review `packages.lock.json` files for the exact set. Production projects have no third-party dependencies.
+Test-only: xunit.v3 and its transitive packages, in the test projects. Review `packages.lock.json` files for the exact set. `Matter.Contracts`, `Matter.Core` and `Matter.Diagnostics` have no third-party dependencies. `Matter.Storage` references `Microsoft.Data.Sqlite` 10.0.16 (MIT) and its transitive SQLitePCLRaw packages 2.1.14 (Apache-2.0); see ADR-0021.
 
 Known telemetry-bearing transitive packages (test projects only): `Microsoft.Testing.Extensions.Telemetry` and `Microsoft.ApplicationInsights`, pulled in by xunit.v3. They are disabled with `TESTINGPLATFORM_TELEMETRY_OPTOUT=1` (set in CI). See the amendment in ADR-0013. A CI check that no production project references these packages is planned.
