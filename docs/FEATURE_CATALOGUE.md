@@ -10,10 +10,10 @@ This catalogue is a plan, not a statement of capability. A feature is only `Impl
 
 | Status | Count |
 |---|---|
-| Proposed | 128 |
+| Proposed | 126 |
 | Researching | 5 |
 | Designed | 0 |
-| In Development | 4 |
+| In Development | 6 |
 | Implemented | 0 |
 | Tested | 2 |
 | Verified | 0 |
@@ -58,13 +58,13 @@ Features with status `Tested` are individual building blocks verified by unit te
 | [FI-012](#fi-012) | Online reputation lookup (opt-in) | P2 | Proposed |
 | [BEH-001](#beh-001) | Process creation monitoring | P0 | In Development |
 | [BEH-002](#beh-002) | Process lineage graph | P0 | In Development |
-| [BEH-003](#beh-003) | Suspicious parent-child rules | P1 | Proposed |
+| [BEH-003](#beh-003) | Suspicious parent-child rules | P1 | In Development |
 | [BEH-004](#beh-004) | Living-off-the-land binary monitoring | P1 | Proposed |
 | [BEH-005](#beh-005) | Script host behaviour monitoring | P1 | Proposed |
 | [BEH-006](#beh-006) | Process injection indicators | P2 | Proposed |
 | [BEH-007](#beh-007) | Unsigned module load monitoring | P2 | Proposed |
 | [BEH-008](#beh-008) | Memory region anomaly checks | P2 | Proposed |
-| [BEH-009](#beh-009) | Behavioural scoring engine | P1 | Proposed |
+| [BEH-009](#beh-009) | Behavioural scoring engine | P1 | In Development |
 | [BEH-010](#beh-010) | Rapid file-activity profiling | P1 | Proposed |
 | [BEH-011](#beh-011) | Anomaly baselining | P3 | Proposed |
 | [BEH-012](#beh-012) | ATT&CK technique mapping | P1 | Proposed |
@@ -496,7 +496,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 
 ### BEH-003
 
-**Suspicious parent-child rules** — Priority P1 — Status: Proposed
+**Suspicious parent-child rules** — Priority P1 — Status: In Development
 
 - **Description and intended behaviour:** Flag office-to-shell, browser-to-script and similar chains.
 - **Technical approach:** Declarative rules mapped to MITRE ATT&CK techniques.
@@ -568,7 +568,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 
 ### BEH-009
 
-**Behavioural scoring engine** — Priority P1 — Status: Proposed
+**Behavioural scoring engine** — Priority P1 — Status: In Development
 
 - **Description and intended behaviour:** Combine weak signals into explainable risk score with listed contributing factors.
 - **Technical approach:** Weighted rule model; every score lists evidence and rule IDs.

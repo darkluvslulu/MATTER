@@ -39,6 +39,10 @@ Alert -> remediation planner -> policy decides approval mode -> persisted plan a
 
 Snapshot collector (with baseline) -> telemetry pipeline -> storage sink -> process intelligence sink -> process table. The table asks the enrichment collector, without blocking, for hash, signature and token context; the enrichment collector emits `process.enriched` events back into the same pipeline. Relationship context is computed on demand from the table. Nothing in this path terminates, suspends or modifies a process. Details and limits are in `docs/PROCESS_INTELLIGENCE.md`.
 
+### Detection (implemented in Milestone 5, ADR-0027 and ADR-0028)
+
+Telemetry pipeline -> storage sink -> process intelligence sink -> detection sink -> detection engine -> in-memory alerts. Evaluation happens only after the inner sinks succeed. Alerts are not persisted, are not sent to the response path, and state that a detection is not proof of compromise. Details and limits are in `docs/DETECTION_ENGINE.md`.
+
 ## 4. Update path
 
 Fetch (user-enabled) -> size/shape check -> signature verification -> version check (monotonic) -> stage to temp -> validate load in a worker -> atomic swap -> retain previous -> audit. Any failure leaves the previous bundle active.

@@ -36,6 +36,7 @@ Protection continues without the UI; the UI reconnects and displays state. The s
 | Matter.Contracts | Implemented, unit-tested | Event, audit and health schemas with validators; IPC message types (later) | No dependencies; no logic beyond validation |
 | Matter.Core | Implemented, unit-tested | Bounded buffer, `Result`/`OperationError`; time via `System.TimeProvider` | No Windows APIs; no dependencies (ADR-0020) |
 | Matter.Service | Planned (Phase 1) | Host, sensors, pipeline, IPC server | Only process with privileged APIs |
+| Matter.Detection | Planned (Phase 2) | Stage pipeline, rule engine, scoring | Pure logic over contracts; no IO of its own |
 | Matter.FileIntelligence | Planned (Phase 2) | Hashing, PE/type analysis, Authenticode | Parsing happens in workers |
 | Matter.NetworkIntelligence | Planned (Phase 3) | Connection/DNS analysis | Reads from pipeline, writes verdicts |
 | Matter.ThreatIntelligence | Planned (Phase 2) | Signed bundle load, indicator model | Verify before parse |
@@ -48,6 +49,7 @@ Protection continues without the UI; the UI reconnects and displays state. The s
 | Matter.Telemetry.Windows | Implemented, compiled; Windows tests run only on Windows CI (Milestone 3) | Toolhelp process enumerator and Windows Event Log reader | Only project referencing `System.Diagnostics.EventLog`; never elevates (ADR-0024) |
 | Matter.ProcessIntelligence | Implemented, unit-tested (Milestone 4) | Process identity, bounded relationship table, asynchronous enrichment, descriptive relationship context | Platform-neutral, no third-party dependencies; records facts only, no verdicts and no response (ADR-0025, ADR-0026) |
 | Matter.ProcessIntelligence.Windows | Implemented, compiled; Windows tests run only on Windows CI (Milestone 4) | Identity-checked process handle inspection, token context, embedded signature reader | Never requests debug privilege or reads process memory; signature result is unverified (ADR-0026) |
+| Matter.Detection | Implemented, unit-tested, experimental (Milestone 5) | Versioned deterministic rules, typed inputs, bounded correlation state, explainable scoring, alert deduplication and lifecycle, validation framework | Platform-neutral; no network, no response, no model; shipped rules are experimental and validated on synthetic telemetry only (ADR-0027, ADR-0028) |
 | Matter.Protection (provisional) | Merged | Lives in Service until a boundary is proven | See ADR-0001 |
 
 Projects are created only with code and tests. Dependencies point inward: UI and Agent depend on Contracts; Service depends on engines; engines depend on Contracts and Core; Diagnostics depends on Contracts; Contracts and Core depend on nothing.
