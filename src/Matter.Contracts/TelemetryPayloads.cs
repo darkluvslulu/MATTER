@@ -11,6 +11,7 @@ namespace Matter.Contracts;
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "kind", UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FailSerialization)]
 [JsonDerivedType(typeof(ProcessStartedPayload), "process.started")]
 [JsonDerivedType(typeof(ProcessExitedPayload), "process.exited")]
+[JsonDerivedType(typeof(ProcessEnrichedPayload), "process.enriched")]
 [JsonDerivedType(typeof(ServiceInstalledPayload), "service.installed")]
 [JsonDerivedType(typeof(ScheduledTaskChangedPayload), "scheduled_task.changed")]
 [JsonDerivedType(typeof(LogonPayload), "auth.logon")]
@@ -26,6 +27,12 @@ public sealed record ProcessStartedPayload : TelemetryPayload
 
     /// <summary>Set only when the parent was observed and its start time precedes the child's (guards against id reuse).</summary>
     public ProcessIdentity? Parent { get; init; }
+
+    /// <summary>
+    /// True when the process was already running when collection began, so its start was not observed. Its start
+    /// time is still a reported fact; whether it was seen being created is not.
+    /// </summary>
+    public bool IsBaseline { get; init; }
 }
 
 public sealed record ProcessExitedPayload : TelemetryPayload;

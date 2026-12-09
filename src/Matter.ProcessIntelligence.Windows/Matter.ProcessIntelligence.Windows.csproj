@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Matter.ProcessIntelligence.Windows</RootNamespace>
+    <Description>Windows implementations of process inspection (identity-checked handle, token security context) and embedded signature reading. Isolated so process intelligence stays platform-neutral.</Description>
+    <!-- Required by the LibraryImport source generator, which emits marshalling stubs using unsafe code. See ADR-0024. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Matter.ProcessIntelligence/Matter.ProcessIntelligence.csproj" />
+  </ItemGroup>
+</Project>

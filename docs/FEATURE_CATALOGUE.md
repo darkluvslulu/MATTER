@@ -10,10 +10,10 @@ This catalogue is a plan, not a statement of capability. A feature is only `Impl
 
 | Status | Count |
 |---|---|
-| Proposed | 130 |
+| Proposed | 128 |
 | Researching | 5 |
 | Designed | 0 |
-| In Development | 2 |
+| In Development | 4 |
 | Implemented | 0 |
 | Tested | 2 |
 | Verified | 0 |
@@ -56,8 +56,8 @@ Features with status `Tested` are individual building blocks verified by unit te
 | [FI-010](#fi-010) | Local file reputation cache | P1 | Proposed |
 | [FI-011](#fi-011) | Alternate data stream inspection | P1 | Proposed |
 | [FI-012](#fi-012) | Online reputation lookup (opt-in) | P2 | Proposed |
-| [BEH-001](#beh-001) | Process creation monitoring | P0 | Proposed |
-| [BEH-002](#beh-002) | Process lineage graph | P0 | Proposed |
+| [BEH-001](#beh-001) | Process creation monitoring | P0 | In Development |
+| [BEH-002](#beh-002) | Process lineage graph | P0 | In Development |
 | [BEH-003](#beh-003) | Suspicious parent-child rules | P1 | Proposed |
 | [BEH-004](#beh-004) | Living-off-the-land binary monitoring | P1 | Proposed |
 | [BEH-005](#beh-005) | Script host behaviour monitoring | P1 | Proposed |
@@ -472,7 +472,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 
 ### BEH-001
 
-**Process creation monitoring** — Priority P0 — Status: Proposed
+**Process creation monitoring** — Priority P0 — Status: In Development
 
 - **Description and intended behaviour:** Record process start/stop with image path, parent, command line and token.
 - **Technical approach:** ETW Microsoft-Windows-Kernel-Process via TraceEvent in privileged service.
@@ -484,7 +484,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 
 ### BEH-002
 
-**Process lineage graph** — Priority P0 — Status: Proposed
+**Process lineage graph** — Priority P0 — Status: In Development
 
 - **Description and intended behaviour:** Maintain parent/child tree resilient to PID reuse.
 - **Technical approach:** Key by PID plus start time; bounded in-memory graph with eviction.

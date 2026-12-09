@@ -29,6 +29,12 @@ public sealed record ProcessSnapshotOptions
 
     /// <summary>Cap on events emitted from one snapshot diff, so a mass change cannot flood the pipeline.</summary>
     public int MaxEventsPerPoll { get; init; } = 2000;
+
+    /// <summary>
+    /// Emit the first snapshot as baseline start events (marked <c>IsBaseline</c>) instead of only recording it.
+    /// Process intelligence needs this to know the parents of processes that were already running.
+    /// </summary>
+    public bool EmitBaseline { get; init; }
 }
 
 /// <summary>
@@ -78,17 +84,23 @@ public sealed class ProcessSnapshotCollector : ITelemetryCollector
         }
 
         var emitted = 0;
-        if (_previous is not null)
+        var deferredStarts = new List<ProcessIdentity>();
+        var deferredExits = new Dictionary<ProcessIdentity, ProcessSnapshotEntry>();
+        var baseline = _previous is null && _options.EmitBaseline;
+        if (_previous is not null || baseline)
         {
+            _previous ??= [];
             foreach (var (id, entry) in current)
             {
-                if (emitted >= _options.MaxEventsPerPoll)
-                {
-                    break;
-                }
-
                 if (_previous.ContainsKey(id))
                 {
+                    continue;
+                }
+
+                if (emitted >= _options.MaxEventsPerPoll)
+                {
+                    // Not reported this poll: leave it out of the remembered snapshot so the next poll reports it.
+                    deferredStarts.Add(id);
                     continue;
                 }
 
@@ -103,20 +115,23 @@ public sealed class ProcessSnapshotCollector : ITelemetryCollector
                         ImagePath = _options.IncludeImagePath ? entry.ImagePath : null,
                         ParentProcessId = entry.ParentProcessId,
                         Parent = ResolveParent(entry, id, current),
+                        IsBaseline = baseline,
                     },
                 });
                 emitted++;
             }
 
-            foreach (var id in _previous.Keys)
+            foreach (var (id, previousEntry) in _previous)
             {
-                if (emitted >= _options.MaxEventsPerPoll)
-                {
-                    break;
-                }
-
                 if (current.ContainsKey(id))
                 {
+                    continue;
+                }
+
+                if (emitted >= _options.MaxEventsPerPoll)
+                {
+                    // Keep it remembered so its exit is reported on the next poll.
+                    deferredExits[id] = previousEntry;
                     continue;
                 }
 
@@ -130,6 +145,16 @@ public sealed class ProcessSnapshotCollector : ITelemetryCollector
                 });
                 emitted++;
             }
+        }
+
+        foreach (var id in deferredStarts)
+        {
+            current.Remove(id);
+        }
+
+        foreach (var (id, entry) in deferredExits)
+        {
+            current[id] = entry;
         }
 
         _previous = current;

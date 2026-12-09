@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Matter.ProcessIntelligence</RootNamespace>
+    <Description>MATTER process intelligence: stable process identity, bounded relationship tracking, asynchronous metadata enrichment and descriptive relationship context. No detection verdicts and no response actions. No third-party dependencies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Matter.Contracts/Matter.Contracts.csproj" />
+    <ProjectReference Include="../Matter.Core/Matter.Core.csproj" />
+    <ProjectReference Include="../Matter.Telemetry/Matter.Telemetry.csproj" />
+  </ItemGroup>
+</Project>
