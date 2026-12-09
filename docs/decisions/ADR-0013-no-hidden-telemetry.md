@@ -18,3 +18,7 @@ Opt-out telemetry (rejected).
 ## Consequences and risks
 
 Update checks still need network; they are an opt-in or clearly disclosed feature with minimal metadata.
+
+## Amendment (2026-12-09): third-party tooling telemetry
+
+Repository assessment found that xunit.v3 (3.2.0 and later) references `Microsoft.Testing.Extensions.Telemetry`, which sends usage data to Microsoft from test runs unless disabled (documented opt-out: `TESTINGPLATFORM_TELEMETRY_OPTOUT=1` or `DOTNET_CLI_TELEMETRY_OPTOUT=1`). This is test-time tooling, not shipped in MATTER binaries (it is referenced only by test projects), but it conflicts with the spirit of this decision. Mitigation: CI sets both opt-out variables; contributors are told to set them (CONTRIBUTING.md); DEPENDENCY_POLICY lists the package as a known transitive dependency. Open follow-up: evaluate excluding the package from test projects or choosing a framework without it, and add a CI assertion that no production project references any telemetry package.

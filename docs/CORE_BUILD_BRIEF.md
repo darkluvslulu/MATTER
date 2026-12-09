@@ -4,7 +4,7 @@ Purpose: the starting file for building the MATTER core. It defines the work pac
 
 ## Starting state
 
-Exists, built and unit-tested: `Matter.Contracts` (SecurityEvent, SecurityEventValidator) and `Matter.Core` (BoundedEventBuffer). Nothing else. Nothing in Phase 1 may be described as protection.
+Exists, built and unit-tested: `Matter.Contracts` (SecurityEvent, AuditRecord, HealthReport and validators), `Matter.Core` (BoundedEventBuffer, Result) and `Matter.Diagnostics` (HealthAggregator). Nothing else. Nothing in Phase 1 may be described as protection.
 
 ## Rules for every work package
 
@@ -19,7 +19,7 @@ Exists, built and unit-tested: `Matter.Contracts` (SecurityEvent, SecurityEventV
 
 | # | Package | Deliverable | Features | Exit evidence |
 |---|---|---|---|---|
-| WP1 | Result and clock primitives | `Matter.Core`: `Result<T>`/error type, `IClock` with fake for tests; no exceptions for expected failures | none | Unit tests |
+| WP1 | Result, health and audit primitives (done on branch `feature/m1-core-primitives`, pending review) | `Matter.Core` `Result`/`OperationError`; time via `TimeProvider` (no custom clock, ADR-0020); health and audit contracts; `Matter.Diagnostics` aggregator | EDR-011 (partial) | 91 unit tests |
 | WP2 | Event pipeline | `Matter.Core` or `Matter.Service` library: staged pipeline with bounded stages, priority shedding (alerts survive informational flood), loss counters, health snapshot | EDR-002, EDR-011, PRF-001 | Flood test: memory bounded, drops counted, alerts retained |
 | WP3 | Storage | New `Matter.Storage`: SQLite (Microsoft.Data.Sqlite 10.0.x), WAL, migrations, parameterised access only, hash-chained event/audit tables, verification routine, corruption handling | EDR-003, PRF-010 | Tamper test breaks chain; corrupt-file test yields health event and recovery |
 | WP4 | Policy | New `Matter.Policy`: schema-validated, versioned policy; default-deny; last-good fallback; monotonic version; signature verification interface (Ed25519) | SYS-015 | Unknown key, downgrade, unsigned, corrupt tests |

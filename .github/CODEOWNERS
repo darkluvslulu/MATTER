@@ -1,4 +1,4 @@
-# Replace with real GitHub handles once the repository is published.
-* @matter-maintainers
-/docs/decisions/ @matter-maintainers
-/.github/ @matter-maintainers
+# Owner handle; add team handles as maintainers join.
+* @darkluvslulu
+/docs/decisions/ @darkluvslulu
+/.github/ @darkluvslulu
