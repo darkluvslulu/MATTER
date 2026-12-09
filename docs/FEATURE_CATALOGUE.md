@@ -10,10 +10,10 @@ This catalogue is a plan, not a statement of capability. A feature is only `Impl
 
 | Status | Count |
 |---|---|
-| Proposed | 132 |
+| Proposed | 128 |
 | Researching | 5 |
 | Designed | 0 |
-| In Development | 0 |
+| In Development | 4 |
 | Implemented | 0 |
 | Tested | 2 |
 | Verified | 0 |
@@ -56,8 +56,8 @@ Features with status `Tested` are individual building blocks verified by unit te
 | [FI-010](#fi-010) | Local file reputation cache | P1 | Proposed |
 | [FI-011](#fi-011) | Alternate data stream inspection | P1 | Proposed |
 | [FI-012](#fi-012) | Online reputation lookup (opt-in) | P2 | Proposed |
-| [BEH-001](#beh-001) | Process creation monitoring | P0 | Proposed |
-| [BEH-002](#beh-002) | Process lineage graph | P0 | Proposed |
+| [BEH-001](#beh-001) | Process creation monitoring | P0 | In Development |
+| [BEH-002](#beh-002) | Process lineage graph | P0 | In Development |
 | [BEH-003](#beh-003) | Suspicious parent-child rules | P1 | Proposed |
 | [BEH-004](#beh-004) | Living-off-the-land binary monitoring | P1 | Proposed |
 | [BEH-005](#beh-005) | Script host behaviour monitoring | P1 | Proposed |
@@ -127,7 +127,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 | [SYS-014](#sys-014) | Authenticated IPC channel | P0 | Proposed |
 | [SYS-015](#sys-015) | Signed policy engine | P0 | Proposed |
 | [EDR-001](#edr-001) | Structured event schema | P0 | Tested |
-| [EDR-002](#edr-002) | Event pipeline | P0 | Proposed |
+| [EDR-002](#edr-002) | Event pipeline | P0 | In Development |
 | [EDR-003](#edr-003) | Local event store | P0 | Proposed |
 | [EDR-004](#edr-004) | Incident timeline view | P1 | Proposed |
 | [EDR-005](#edr-005) | Query language for hunting | P2 | Proposed |
@@ -136,7 +136,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 | [EDR-008](#edr-008) | Alert management | P1 | Proposed |
 | [EDR-009](#edr-009) | Evidence export | P2 | Proposed |
 | [EDR-010](#edr-010) | Live response shell (restricted) | P3 | Proposed |
-| [EDR-011](#edr-011) | Telemetry gap reporting | P0 | Proposed |
+| [EDR-011](#edr-011) | Telemetry gap reporting | P0 | In Development |
 | [EDR-012](#edr-012) | Host isolation and forensic snapshot orchestration | P3 | Proposed |
 | [RSP-001](#rsp-001) | Remediation planner | P0 | Proposed |
 | [RSP-002](#rsp-002) | Process termination | P0 | Proposed |
@@ -472,7 +472,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 
 ### BEH-001
 
-**Process creation monitoring** — Priority P0 — Status: Proposed
+**Process creation monitoring** — Priority P0 — Status: In Development
 
 - **Description and intended behaviour:** Record process start/stop with image path, parent, command line and token.
 - **Technical approach:** ETW Microsoft-Windows-Kernel-Process via TraceEvent in privileged service.
@@ -484,7 +484,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 
 ### BEH-002
 
-**Process lineage graph** — Priority P0 — Status: Proposed
+**Process lineage graph** — Priority P0 — Status: In Development
 
 - **Description and intended behaviour:** Maintain parent/child tree resilient to PID reuse.
 - **Technical approach:** Key by PID plus start time; bounded in-memory graph with eviction.
@@ -1342,7 +1342,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 
 ### EDR-002
 
-**Event pipeline** — Priority P0 — Status: Proposed
+**Event pipeline** — Priority P0 — Status: In Development
 
 - **Description and intended behaviour:** Ingest, validate, enrich and persist events with backpressure.
 - **Technical approach:** Bounded channel per stage; drop counters surfaced.
@@ -1450,7 +1450,7 @@ Features with status `Tested` are individual building blocks verified by unit te
 
 ### EDR-011
 
-**Telemetry gap reporting** — Priority P0 — Status: Proposed
+**Telemetry gap reporting** — Priority P0 — Status: In Development
 
 - **Description and intended behaviour:** Report sensor gaps, dropped events and degraded sources.
 - **Technical approach:** Health events with counters and sequence-gap detection.

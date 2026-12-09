@@ -12,6 +12,19 @@ Sensors (ETW, event log, file feed, network)  [Z0/Z1]
   -> IPC -> Agent/Desktop (read-only views, approved commands)
 ```
 
+### Telemetry foundation (implemented in Milestone 3, ADR-0023)
+
+```
+Collector (ITelemetryCollector)           emits TelemetryDraft only
+  -> CollectorContext                      stamps event id, provenance, epoch, sequence (before queueing)
+  -> PriorityIngestBuffer                  Low / Normal / High / Critical, bounded, never blocks, drops counted
+  -> TelemetryProcessor                    validate -> duplicate filter -> reorder hold -> release with delivery notes
+  -> SequenceGapTracker                    gap events (SequenceGap, QueueOverflow) at Critical priority
+  -> ITelemetrySink (TelemetryStore)       atomic batch, retry, hold on failure, SinkFailure gap after recovery
+```
+
+`CollectorSupervisor` restarts failed collectors and records `CollectorRestarted` and `SourceUnavailable` gaps. Detection, enrichment and IPC are not part of this path yet.
+
 Rules: each stage has a bounded input; overload sheds the lowest-priority events first (informational before alerts), and every shed event increments a visible counter. Sequence numbers per producer expose gaps.
 
 ## 2. File verdict path
@@ -21,6 +34,10 @@ Event -> scan queue -> hash (FI-001) -> reputation cache -> signed hash list -> 
 ## 3. Response path
 
 Alert -> remediation planner -> policy decides approval mode -> persisted plan and audit entry -> action executor in service -> result audit -> undo journal.
+
+### Process intelligence (implemented in Milestone 4, ADR-0025 and ADR-0026)
+
+Snapshot collector (with baseline) -> telemetry pipeline -> storage sink -> process intelligence sink -> process table. The table asks the enrichment collector, without blocking, for hash, signature and token context; the enrichment collector emits `process.enriched` events back into the same pipeline. Relationship context is computed on demand from the table. Nothing in this path terminates, suspends or modifies a process. Details and limits are in `docs/PROCESS_INTELLIGENCE.md`.
 
 ## 4. Update path
 

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Matter.Diagnostics</RootNamespace>
+    <Description>MATTER health aggregation and diagnostics. Depends only on Matter.Contracts.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Matter.Contracts/Matter.Contracts.csproj" />
+  </ItemGroup>
+</Project>

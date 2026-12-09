@@ -33,22 +33,24 @@ Protection continues without the UI; the UI reconnects and displays state. The s
 
 | Project | State | Responsibility | Boundary rule |
 |---|---|---|---|
-| Matter.Contracts | Implemented, unit-tested | Event schema, validation, IPC message types (later) | No dependencies; no logic beyond validation |
-| Matter.Core | Implemented, unit-tested | Bounded buffers, result types, time abstraction (later) | No Windows APIs; no third-party packages |
+| Matter.Contracts | Implemented, unit-tested | Event, audit and health schemas with validators; IPC message types (later) | No dependencies; no logic beyond validation |
+| Matter.Core | Implemented, unit-tested | Bounded buffer, `Result`/`OperationError`; time via `System.TimeProvider` | No Windows APIs; no dependencies (ADR-0020) |
 | Matter.Service | Planned (Phase 1) | Host, sensors, pipeline, IPC server | Only process with privileged APIs |
-| Matter.Detection | Planned (Phase 2) | Stage pipeline, rule engine, scoring | Pure logic over contracts; no IO of its own |
 | Matter.FileIntelligence | Planned (Phase 2) | Hashing, PE/type analysis, Authenticode | Parsing happens in workers |
 | Matter.NetworkIntelligence | Planned (Phase 3) | Connection/DNS analysis | Reads from pipeline, writes verdicts |
 | Matter.ThreatIntelligence | Planned (Phase 2) | Signed bundle load, indicator model | Verify before parse |
 | Matter.Policy | Planned (Phase 1) | Signed policy evaluation, authorisation decisions | Default deny |
-| Matter.Storage | Planned (Phase 1) | SQLite access, hash-chain, retention | Parameterised queries only |
+| Matter.Storage | Implemented (migrations, integrity check, audit hash chain), unit-tested; telemetry events (row-capped) and collector checkpoints (migration 2); audit retention planned | SQLite access, migrations, tamper-evident audit log | Parameterised queries only; only project referencing SQLite (ADR-0021); references Matter.Telemetry for `ITelemetrySink` |
 | Matter.Response | Planned (Phase 3) | Plans, actions, undo, audit | Every action preceded by audit record |
-| Matter.Diagnostics | Planned | Health model, redacted bundles | Allow-list of fields |
+| Matter.Diagnostics | Implemented (health aggregation), unit-tested; bundles planned | Fail-closed health aggregation; redacted bundles later | Depends on Contracts only (ADR-0020) |
 | Matter.Desktop / Agent | Planned (Phase 4) | UI, user-context tasks | Pure IPC clients |
-| Matter.Telemetry (provisional) | Merged | Event schema is in Contracts; pipeline is in Service | See ADR-0001 |
+| Matter.Telemetry | Implemented, unit-tested (Milestone 3) | Collector framework, bounded priority ingest, validation, deduplication, ordering, gap accounting, supervisor, health, process snapshot and event log mapping | Platform-neutral, no third-party dependencies; no detection logic (ADR-0023) |
+| Matter.Telemetry.Windows | Implemented, compiled; Windows tests run only on Windows CI (Milestone 3) | Toolhelp process enumerator and Windows Event Log reader | Only project referencing `System.Diagnostics.EventLog`; never elevates (ADR-0024) |
+| Matter.ProcessIntelligence | Implemented, unit-tested (Milestone 4) | Process identity, bounded relationship table, asynchronous enrichment, descriptive relationship context | Platform-neutral, no third-party dependencies; records facts only, no verdicts and no response (ADR-0025, ADR-0026) |
+| Matter.ProcessIntelligence.Windows | Implemented, compiled; Windows tests run only on Windows CI (Milestone 4) | Identity-checked process handle inspection, token context, embedded signature reader | Never requests debug privilege or reads process memory; signature result is unverified (ADR-0026) |
 | Matter.Protection (provisional) | Merged | Lives in Service until a boundary is proven | See ADR-0001 |
 
-Projects are created only with code and tests. Dependencies point inward: UI and Agent depend on Contracts; Service depends on engines; engines depend on Contracts and Core; Contracts and Core depend on nothing.
+Projects are created only with code and tests. Dependencies point inward: UI and Agent depend on Contracts; Service depends on engines; engines depend on Contracts and Core; Diagnostics depends on Contracts; Contracts and Core depend on nothing.
 
 ## 3. Windows interfaces evaluated
 

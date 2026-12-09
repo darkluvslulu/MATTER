@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Matter.Telemetry</RootNamespace>
+    <Description>MATTER endpoint telemetry foundation: collectors, bounded priority ingest, validation, deduplication, ordering, gap accounting and health. No detection logic. No third-party dependencies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Matter.Contracts/Matter.Contracts.csproj" />
+    <ProjectReference Include="../Matter.Core/Matter.Core.csproj" />
+  </ItemGroup>
+</Project>

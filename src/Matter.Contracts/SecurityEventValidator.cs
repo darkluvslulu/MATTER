@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 
 namespace Matter.Contracts;
 
@@ -11,19 +10,13 @@ public sealed record ValidationResult(IReadOnlyList<string> Errors)
 }
 
 /// <summary>Strict, allocation-bounded validation for <see cref="SecurityEvent"/>. Fails closed: anything not explicitly allowed is rejected.</summary>
-public static partial class SecurityEventValidator
+public static class SecurityEventValidator
 {
     public const int MaxKindLength = 64;
     public const int MaxSubjectLength = 2048;
     public const int MaxAttributeCount = 32;
     public const int MaxAttributeKeyLength = 64;
     public const int MaxAttributeValueLength = 1024;
-
-    [GeneratedRegex(@"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+\z", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 100)]
-    private static partial Regex KindPattern();
-
-    [GeneratedRegex(@"^[a-z][a-z0-9_]*\z", RegexOptions.CultureInvariant, matchTimeoutMilliseconds: 100)]
-    private static partial Regex AttributeKeyPattern();
 
     public static ValidationResult Validate(SecurityEvent? evt)
     {
@@ -78,7 +71,7 @@ public static partial class SecurityEventValidator
 
     private static void ValidateKind(string? kind, List<string> errors)
     {
-        if (string.IsNullOrEmpty(kind) || kind.Length > MaxKindLength || !KindPattern().IsMatch(kind))
+        if (string.IsNullOrEmpty(kind) || kind.Length > MaxKindLength || !ValidationRules.DottedName().IsMatch(kind))
         {
             errors.Add("kind must be dotted lowercase (e.g. process.start) and at most 64 characters");
         }
@@ -100,7 +93,7 @@ public static partial class SecurityEventValidator
 
         foreach (var (key, value) in attributes)
         {
-            if (string.IsNullOrEmpty(key) || key.Length > MaxAttributeKeyLength || !AttributeKeyPattern().IsMatch(key))
+            if (string.IsNullOrEmpty(key) || key.Length > MaxAttributeKeyLength || !ValidationRules.SimpleName().IsMatch(key))
             {
                 errors.Add("attribute key is invalid");
                 continue;
@@ -128,13 +121,9 @@ public static partial class SecurityEventValidator
             return;
         }
 
-        foreach (var ch in value)
+        if (ValidationRules.HasControlCharacters(value))
         {
-            if (char.IsControl(ch))
-            {
-                errors.Add($"{name} contains control characters");
-                return;
-            }
+            errors.Add($"{name} contains control characters");
         }
     }
 }

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Matter.ProcessIntelligence.Windows.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Matter.ProcessIntelligence.Windows/Matter.ProcessIntelligence.Windows.csproj" />
+    <ProjectReference Include="../../src/Matter.Telemetry.Windows/Matter.Telemetry.Windows.csproj" />
+  </ItemGroup>
+</Project>

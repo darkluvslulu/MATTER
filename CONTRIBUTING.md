@@ -23,6 +23,9 @@ Code builds with warnings as errors; tests pass; no new dependency without a DEP
 ## Local checks
 
 ```
+# Opt out of test-tooling telemetry (see ADR-0013 amendment)
+export TESTINGPLATFORM_TELEMETRY_OPTOUT=1      # PowerShell: $env:TESTINGPLATFORM_TELEMETRY_OPTOUT = "1"
+dotnet format --verify-no-changes
 dotnet build -c Release
 dotnet test -c Release
 python3 tools/feature_catalogue.py check
