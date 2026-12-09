@@ -33,8 +33,8 @@ Protection continues without the UI; the UI reconnects and displays state. The s
 
 | Project | State | Responsibility | Boundary rule |
 |---|---|---|---|
-| Matter.Contracts | Implemented, unit-tested | Event schema, validation, IPC message types (later) | No dependencies; no logic beyond validation |
-| Matter.Core | Implemented, unit-tested | Bounded buffers, result types, time abstraction (later) | No Windows APIs; no third-party packages |
+| Matter.Contracts | Implemented, unit-tested | Event, audit and health schemas with validators; IPC message types (later) | No dependencies; no logic beyond validation |
+| Matter.Core | Implemented, unit-tested | Bounded buffer, `Result`/`OperationError`; time via `System.TimeProvider` | No Windows APIs; no dependencies (ADR-0020) |
 | Matter.Service | Planned (Phase 1) | Host, sensors, pipeline, IPC server | Only process with privileged APIs |
 | Matter.Detection | Planned (Phase 2) | Stage pipeline, rule engine, scoring | Pure logic over contracts; no IO of its own |
 | Matter.FileIntelligence | Planned (Phase 2) | Hashing, PE/type analysis, Authenticode | Parsing happens in workers |
@@ -43,12 +43,12 @@ Protection continues without the UI; the UI reconnects and displays state. The s
 | Matter.Policy | Planned (Phase 1) | Signed policy evaluation, authorisation decisions | Default deny |
 | Matter.Storage | Planned (Phase 1) | SQLite access, hash-chain, retention | Parameterised queries only |
 | Matter.Response | Planned (Phase 3) | Plans, actions, undo, audit | Every action preceded by audit record |
-| Matter.Diagnostics | Planned | Health model, redacted bundles | Allow-list of fields |
+| Matter.Diagnostics | Implemented (health aggregation), unit-tested; bundles planned | Fail-closed health aggregation; redacted bundles later | Depends on Contracts only (ADR-0020) |
 | Matter.Desktop / Agent | Planned (Phase 4) | UI, user-context tasks | Pure IPC clients |
 | Matter.Telemetry (provisional) | Merged | Event schema is in Contracts; pipeline is in Service | See ADR-0001 |
 | Matter.Protection (provisional) | Merged | Lives in Service until a boundary is proven | See ADR-0001 |
 
-Projects are created only with code and tests. Dependencies point inward: UI and Agent depend on Contracts; Service depends on engines; engines depend on Contracts and Core; Contracts and Core depend on nothing.
+Projects are created only with code and tests. Dependencies point inward: UI and Agent depend on Contracts; Service depends on engines; engines depend on Contracts and Core; Diagnostics depends on Contracts; Contracts and Core depend on nothing.
 
 ## 3. Windows interfaces evaluated
 

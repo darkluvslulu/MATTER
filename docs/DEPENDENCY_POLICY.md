@@ -10,7 +10,7 @@ A new dependency needs: a stated purpose that the platform cannot reasonably mee
 - Lock files committed; CI restores with `--locked-mode`.
 - Single package source (nuget.org) with source mapping; no ad-hoc feeds.
 - NuGet audit enabled at all severity levels; CI fails on known vulnerable packages, including transitive ones.
-- Dependabot weekly for NuGet and GitHub Actions; actions should be pinned to commit SHAs before the first release (tracked as a task).
+- Dependabot weekly for NuGet and GitHub Actions. GitHub Actions are pinned to full commit SHAs with the version in a comment; Dependabot proposes updates.
 - Licence audit: SBOM generation and licence allow-list check planned before first release.
 
 ## 3. Licence allow-list
@@ -39,4 +39,6 @@ Versions checked on 2026-12-09 against official or registry pages.
 
 ## 5. Currently resolved packages
 
-Test-only: xunit.v3 (and its transitive packages) in the two test projects. Review `packages.lock.json` files for the exact set.
+Test-only: xunit.v3 and its transitive packages, in the test projects. Review `packages.lock.json` files for the exact set. Production projects have no third-party dependencies.
+
+Known telemetry-bearing transitive packages (test projects only): `Microsoft.Testing.Extensions.Telemetry` and `Microsoft.ApplicationInsights`, pulled in by xunit.v3. They are disabled with `TESTINGPLATFORM_TELEMETRY_OPTOUT=1` (set in CI). See the amendment in ADR-0013. A CI check that no production project references these packages is planned.

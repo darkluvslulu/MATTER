@@ -10,7 +10,7 @@ Projects are created when their first real test exists, to avoid empty scaffoldi
 
 | Discipline | Project | State |
 |---|---|---|
-| Unit | Matter.Contracts.Tests, Matter.Core.Tests (one per library) | Exist; 33 tests pass |
+| Unit | Matter.Contracts.Tests, Matter.Core.Tests, Matter.Diagnostics.Tests (one per library) | Exist; 91 tests pass |
 | Integration | Matter.Tests.Integration (service + storage + IPC on a test host) | Planned, Phase 1 |
 | Security | Matter.Tests.Security (authorisation, malformed input, tamper) | Planned, Phase 1 |
 | Performance | Matter.Benchmarks (BenchmarkDotNet) | Planned, Phase 1 |
@@ -38,8 +38,12 @@ Maintain a clean corpus (system binaries, common software) for false-positive ch
 
 ## 6. CI gates
 
-Restore in locked mode, warnings as errors, build, tests, vulnerable-package audit (including transitive), CodeQL, feature-catalogue consistency. Planned additions: fuzz smoke tests, benchmark regression check on a self-hosted reference runner, licence audit.
+Restore in locked mode, format check, warnings as errors, build, tests, vulnerable-package audit (including transitive), CodeQL, feature-catalogue consistency. Planned additions: fuzz smoke tests, benchmark regression check on a self-hosted reference runner, licence audit.
 
-## 7. Verification status of the foundation
+## 7. Security regression conventions
 
-Unit tests currently cover: event validator (valid, null, schema, id, timezone, sequence, unknown enums, malformed/overlong kinds, control characters, attribute limits, multi-error reporting) and the bounded buffer (capacity, FIFO, drop accounting, concurrent producers). One defect was found and fixed by these tests: a trailing newline passed the regular-expression anchor `$`; patterns now use `\z`.
+Every defect or security-relevant rule gets a named test that would have caught it (for example `MalformedKind_IsRejected` includes the trailing-newline case). Security-critical components additionally need: a fail-closed test (error never yields a permissive result), a hostile-input test with explicit limits, and a bounded-resource test. Test names state the behaviour. Tests must not use arbitrary sleeps; use cancellation, completion sources, or a fake `TimeProvider`.
+
+## 8. Verification status of the foundation
+
+Unit tests currently cover: result type (default is failure), health validation and fail-closed aggregation (throw, timeout, null, malformed, mislabelled, empty set, cancellation), audit record validation, event validator (valid, null, schema, id, timezone, sequence, unknown enums, malformed/overlong kinds, control characters, attribute limits, multi-error reporting) and the bounded buffer (capacity, FIFO, drop accounting, concurrent producers). One defect was found and fixed by these tests: a trailing newline passed the regular-expression anchor `$`; patterns now use `\z`.
