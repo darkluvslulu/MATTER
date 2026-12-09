@@ -4,11 +4,15 @@
     <Project Path="src/Matter.Core/Matter.Core.csproj" />
     <Project Path="src/Matter.Diagnostics/Matter.Diagnostics.csproj" />
     <Project Path="src/Matter.Storage/Matter.Storage.csproj" />
+    <Project Path="src/Matter.Telemetry/Matter.Telemetry.csproj" />
+    <Project Path="src/Matter.Telemetry.Windows/Matter.Telemetry.Windows.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Matter.Contracts.Tests/Matter.Contracts.Tests.csproj" />
     <Project Path="tests/Matter.Core.Tests/Matter.Core.Tests.csproj" />
     <Project Path="tests/Matter.Diagnostics.Tests/Matter.Diagnostics.Tests.csproj" />
     <Project Path="tests/Matter.Storage.Tests/Matter.Storage.Tests.csproj" />
+    <Project Path="tests/Matter.Telemetry.Tests/Matter.Telemetry.Tests.csproj" />
+    <Project Path="tests/Matter.Telemetry.Windows.Tests/Matter.Telemetry.Windows.Tests.csproj" />
   </Folder>
 </Solution>

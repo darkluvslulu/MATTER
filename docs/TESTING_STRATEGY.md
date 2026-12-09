@@ -10,7 +10,8 @@ Projects are created when their first real test exists, to avoid empty scaffoldi
 
 | Discipline | Project | State |
 |---|---|---|
-| Unit | Matter.Contracts.Tests, Matter.Core.Tests, Matter.Diagnostics.Tests, Matter.Storage.Tests (one per library) | Exist; 109 tests pass |
+| Unit | Matter.Contracts.Tests, Matter.Core.Tests, Matter.Diagnostics.Tests, Matter.Storage.Tests, Matter.Telemetry.Tests (one per library) | Exist; 195 tests pass on Linux, 5 Windows-only tests skipped |
+| Windows integration | Matter.Telemetry.Windows.Tests (Toolhelp, event log probe and reader against a custom log) | Exist; skipped with an explicit reason off Windows; not yet executed (runs on the Windows CI runner) |
 | Integration | Matter.Tests.Integration (service + storage + IPC on a test host) | Planned, Phase 1 |
 | Security | Matter.Tests.Security (authorisation, malformed input, tamper) | Planned, Phase 1 |
 | Performance | Matter.Benchmarks (BenchmarkDotNet) | Planned, Phase 1 |
@@ -47,3 +48,9 @@ Every defect or security-relevant rule gets a named test that would have caught 
 ## 8. Verification status of the foundation
 
 Unit tests currently cover: migrations (rollback, newer database, edited migration, gaps), SQLite integrity, hash-chained audit log tamper detection, result type (default is failure), health validation and fail-closed aggregation (throw, timeout, null, malformed, mislabelled, empty set, cancellation), audit record validation, event validator (valid, null, schema, id, timezone, sequence, unknown enums, malformed/overlong kinds, control characters, attribute limits, multi-error reporting) and the bounded buffer (capacity, FIFO, drop accounting, concurrent producers). One defect was found and fixed by these tests: a trailing newline passed the regular-expression anchor `$`; patterns now use `\z`.
+
+## 9. Telemetry foundation tests (Milestone 3)
+
+Deterministic: a manual `TimeProvider`, a recording sink that can fail or throw, and synthetic events built in the test project only. Covered: event ordering and late events, duplicates (including across a restart), missing events and reordering inside the grace period, queue exhaustion and priority retention, tail drops, malformed and synthetic events, a 200,000 event stream with exact accounting (received equals released plus dropped plus rejected plus duplicates; the gaps reported equal the drops), sink failure and recovery with a SinkFailure gap, a throwing sink, collector restart with backoff, epochs and gaps, unavailable sources, isolation between collectors, cancellation, bounded memory of the duplicate cache and gap tracker, concurrent producers, event log XML parsing and mapping (DTD, size, field limits, minimisation, look-alike providers), process snapshot diff (baseline, PID reuse, parent rules, caps), JSON polymorphism, and in storage: atomic rollback, row cap, tampered rows, checkpoints, restart persistence and an end-to-end outage through the real store.
+
+Not yet covered: executing the Windows tests, a process-level memory measurement under flood (the tests assert queue bounds and counters, not resident memory), disk-full on a real file system, and any ETW, file, registry or network source.

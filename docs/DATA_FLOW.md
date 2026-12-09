@@ -12,6 +12,19 @@ Sensors (ETW, event log, file feed, network)  [Z0/Z1]
   -> IPC -> Agent/Desktop (read-only views, approved commands)
 ```
 
+### Telemetry foundation (implemented in Milestone 3, ADR-0023)
+
+```
+Collector (ITelemetryCollector)           emits TelemetryDraft only
+  -> CollectorContext                      stamps event id, provenance, epoch, sequence (before queueing)
+  -> PriorityIngestBuffer                  Low / Normal / High / Critical, bounded, never blocks, drops counted
+  -> TelemetryProcessor                    validate -> duplicate filter -> reorder hold -> release with delivery notes
+  -> SequenceGapTracker                    gap events (SequenceGap, QueueOverflow) at Critical priority
+  -> ITelemetrySink (TelemetryStore)       atomic batch, retry, hold on failure, SinkFailure gap after recovery
+```
+
+`CollectorSupervisor` restarts failed collectors and records `CollectorRestarted` and `SourceUnavailable` gaps. Detection, enrichment and IPC are not part of this path yet.
+
 Rules: each stage has a bounded input; overload sheds the lowest-priority events first (informational before alerts), and every shed event increments a visible counter. Sequence numbers per producer expose gaps.
 
 ## 2. File verdict path
