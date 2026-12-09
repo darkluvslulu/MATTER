@@ -41,7 +41,7 @@ Protection continues without the UI; the UI reconnects and displays state. The s
 | Matter.NetworkIntelligence | Planned (Phase 3) | Connection/DNS analysis | Reads from pipeline, writes verdicts |
 | Matter.ThreatIntelligence | Planned (Phase 2) | Signed bundle load, indicator model | Verify before parse |
 | Matter.Policy | Planned (Phase 1) | Signed policy evaluation, authorisation decisions | Default deny |
-| Matter.Storage | Planned (Phase 1) | SQLite access, hash-chain, retention | Parameterised queries only |
+| Matter.Storage | Implemented (migrations, integrity check, audit hash chain), unit-tested; retention and event tables planned | SQLite access, migrations, tamper-evident audit log | Parameterised queries only; only project referencing SQLite (ADR-0021) |
 | Matter.Response | Planned (Phase 3) | Plans, actions, undo, audit | Every action preceded by audit record |
 | Matter.Diagnostics | Implemented (health aggregation), unit-tested; bundles planned | Fail-closed health aggregation; redacted bundles later | Depends on Contracts only (ADR-0020) |
 | Matter.Desktop / Agent | Planned (Phase 4) | UI, user-context tasks | Pure IPC clients |
